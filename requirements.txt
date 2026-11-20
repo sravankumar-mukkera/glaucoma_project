@@ -1,0 +1,13 @@
+Django
+tensorflow==2.15.0
+pillow
+numpy==1.26.4
+opencv-python==4.9.0.80
+pandas
+matplotlib
+scikit-learn
+django-crispy-forms
+psycopg2-binary
+gunicorn
+mysqlclient
+reportlab
