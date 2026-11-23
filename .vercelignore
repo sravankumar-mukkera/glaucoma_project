@@ -1,0 +1,19 @@
+# Large dataset directories (not needed at runtime)
+Dataset/
+Dataset/**
+
+# Heavy deep learning weight files (serverless uses Random Forest classifier)
+*.h5
+*.keras
+ml_models/*.h5
+ml_models/*.keras
+
+# Development tools & scripts
+docs/
+scripts/
+media/
+*.md
+make_rar.py
+check_data.py
+train_classifier.py
+train_cnn.py
