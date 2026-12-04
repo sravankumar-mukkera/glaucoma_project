@@ -1,6 +1,6 @@
 import time
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.decorators import user_passes_test
 from django.core.files.storage import FileSystemStorage
 from django.contrib.auth.models import User
 from django.urls import reverse
@@ -14,8 +14,20 @@ from data_acquisition.models import FundusImage
 # USER / DOCTOR FLOW
 # =========================
 
-@login_required
+def _get_active_user(request):
+    """Return the signed-in user or a shared clinician profile for direct screening."""
+    if request.user.is_authenticated:
+        return request.user
+    user, _ = User.objects.get_or_create(
+        username="clinician",
+        defaults={"first_name": "Guest", "last_name": "Clinician", "is_staff": False},
+    )
+    return user
+
+
 def detect_glaucoma(request):
+    active_user = _get_active_user(request)
+
     if request.method == "POST":
         image = request.FILES.get("image")
 
@@ -34,7 +46,11 @@ def detect_glaucoma(request):
         if not patient_id:
             patient_id = f"PID-{int(time.time()) % 100000:05d}"
         if not patient_name:
-            patient_name = request.user.get_full_name() or request.user.username or "Patient"
+            patient_name = (
+                active_user.get_full_name() or active_user.username
+                if request.user.is_authenticated
+                else "Patient"
+            )
 
         try:
             patient_age = int(patient_age) if patient_age else None
@@ -58,7 +74,7 @@ def detect_glaucoma(request):
 
         # Save result
         DetectionResult.objects.create(
-            user=request.user,
+            user=active_user,
             image=filename,
             prediction=prediction,
             confidence=confidence,
@@ -85,7 +101,7 @@ def detect_glaucoma(request):
                 })
 
             DetectionResult.objects.create(
-                user=request.user,
+                user=active_user,
                 image=fi.image.name,
                 prediction=prediction,
                 confidence=confidence,
@@ -102,10 +118,10 @@ def detect_glaucoma(request):
     return render(request, "upload.html")
 
 
-@login_required
 def dashboard(request):
+    active_user = _get_active_user(request)
     results = DetectionResult.objects.filter(
-        user=request.user
+        user=active_user
     ).order_by("-created_at")
 
     total_scans = results.count()
@@ -125,15 +141,14 @@ def dashboard(request):
     })
 
 
-@login_required
 def upload_image(request):
     return render(request, "upload.html")
 
 
-@login_required
 def results(request):
+    active_user = _get_active_user(request)
     latest = DetectionResult.objects.filter(
-        user=request.user
+        user=active_user
     ).order_by("-created_at").first()
 
     if not latest:

@@ -3,10 +3,11 @@ from django.urls import path, include
 from django.shortcuts import redirect
 from django.conf import settings
 from django.conf.urls.static import static
+from data_acquisition.views import upload_image
 
 urlpatterns = [
-    # Redirects & root
-    path('', lambda request: redirect('/login/')),
+    # Root opens screening page directly without requiring login
+    path('', upload_image, name='home'),
     path('admin_dashboard/', lambda request: redirect('/admin/')),
 
     # Django built-in admin
