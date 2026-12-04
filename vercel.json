@@ -5,8 +5,8 @@
       "src": "glaucoma_project/wsgi.py",
       "use": "@vercel/python",
       "config": {
-        "maxLambdaSize": "15mb",
-        "runtime": "python3.12"
+        "runtime": "python3.12",
+        "excludeFiles": "{Dataset/**,docs/**,scripts/**,media/**,ml_models/*.h5,ml_models/*.keras,*.md}"
       }
     }
   ],
