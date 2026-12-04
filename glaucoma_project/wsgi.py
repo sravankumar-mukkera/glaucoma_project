@@ -13,11 +13,5 @@ if os.environ.get('VERCEL'):
     try:
         from django.core.management import call_command
         call_command('migrate', interactive=False)
-        from django.contrib.auth import get_user_model
-        User = get_user_model()
-        if not User.objects.filter(username='admin').exists():
-            User.objects.create_superuser('admin', 'admin@example.com', 'adminpass')
-        if not User.objects.filter(username='doctor_test').exists():
-            User.objects.create_user('doctor_test', 'doctor@test.com', 'doctor123')
     except Exception as e:
         logger.warning(f"Vercel startup migration notice: {e}")

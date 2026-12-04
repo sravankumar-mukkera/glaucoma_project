@@ -14,17 +14,13 @@
 <body>
 
 <nav class="navbar navbar-dark bg-dark px-4">
-    <a href="/" class="navbar-brand fw-bold text-decoration-none">🧠 Glaucoma AI</a>
+    <span class="navbar-brand fw-bold">🧠 Glaucoma AI</span>
 
     {% if user.is_authenticated %}
         <div>
             <span class="text-white me-3">
                 Welcome, {{ user.username }}
             </span>
-
-            <a href="{% url 'upload' %}" class="btn btn-outline-light btn-sm me-2">
-                New Screening
-            </a>
 
             {% if user.is_staff %}
                 <a href="{% url 'admin_dashboard' %}" class="btn btn-warning btn-sm">
@@ -38,18 +34,6 @@
 
             <a href="{% url 'logout' %}" class="btn btn-danger btn-sm ms-2">
                 Logout
-            </a>
-        </div>
-    {% else %}
-        <div>
-            <a href="/" class="btn btn-outline-light btn-sm me-2">
-                Screen Patient
-            </a>
-            <a href="{% url 'user_dashboard' %}" class="btn btn-info btn-sm me-2">
-                Dashboard
-            </a>
-            <a href="{% url 'login' %}" class="btn btn-primary btn-sm">
-                Doctor / Admin Login
             </a>
         </div>
     {% endif %}

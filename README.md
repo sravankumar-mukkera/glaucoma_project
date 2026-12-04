@@ -93,26 +93,11 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 5. Create Default Accounts
-```bash
-# Create admin user
-python scripts/create_admin.py
-```
-
-### 6. Start the Server
+### 5. Create an Account & Start the Server
 ```bash
 python manage.py runserver
 ```
-Visit **http://127.0.0.1:8000** in your browser.
-
----
-
-## 🔑 Default Credentials
-
-| Role | Username | Password | Access Portal |
-| :--- | :--- | :--- | :--- |
-| **Doctor** | `doctor_test` | `doctor123` | `/login/` $\to$ `/detect/dashboard/` |
-| **Admin** | `admin` | `adminpass` | `/login/` $\to$ `/panel/dashboard/` |
+Visit **http://127.0.0.1:8000** in your browser and register a new doctor account via `/login/register/` (or run `python scripts/create_admin.py` locally to create an admin account).
 
 ---
 
