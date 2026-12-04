@@ -1,5 +1,7 @@
 # 🧠 AI-Based Glaucoma Screening & Clinical Decision Support System
 
+**🔗 Live Deployment:** [https://glaucomaproject.vercel.app](https://glaucomaproject.vercel.app)
+
 An end-to-end medical imaging and clinical decision support system designed for early detection of **Glaucoma** using digital retinal fundus photography. Built with **Django**, **OpenCV**, and **Machine Learning / Deep Learning (Scikit-Learn & TensorFlow)**.
 
 ---
@@ -67,8 +69,8 @@ An end-to-end medical imaging and clinical decision support system designed for 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/sravankumar-mukkera/glaucoma-detection-system.git
-cd glaucoma-detection-system
+git clone https://github.com/sravankumar-mukkera/glaucoma_project.git
+cd glaucoma_project
 ```
 
 ### 2. Create and Activate Virtual Environment
